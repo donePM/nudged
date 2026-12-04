@@ -39,3 +39,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+
+  changelog:
+    needs: release
+    permissions:
+      contents: read
+    uses: rokde/github-repository-defaults/.github/workflows/changelog.yml@e443135be14603c34c0cfaa437948278eb1000ed # main
+    with:
+      tag: ${{ github.ref_name }}
+    secrets:
+      app-private-key: ${{ secrets.DEFAULTS_APP_PRIVATE_KEY }}
